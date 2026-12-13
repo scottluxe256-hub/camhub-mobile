@@ -4,7 +4,7 @@
     "slug": "camhub-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo.webp",
+    "icon": "./assets/images/logo.png",
     "scheme": "camhub",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#080707",
@@ -15,15 +15,15 @@
       "package": "com.camhub.app",
       "adaptiveIcon": {
         "backgroundColor": "#080707",
-        "foregroundImage": "./assets/images/logo.webp",
-        "backgroundImage": "./assets/images/logo.webp",
-        "monochromeImage": "./assets/images/logo.webp"
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundImage": "./assets/images/logo.png",
+        "monochromeImage": "./assets/images/logo.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/logo.webp"
+      "favicon": "./assets/images/logo.png"
     },
     "plugins": [
       "expo-router",
@@ -31,7 +31,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#080707",
-          "image": "./assets/images/logo.webp",
+          "image": "./assets/images/logo.png",
           "imageWidth": 96
         }
       ],
