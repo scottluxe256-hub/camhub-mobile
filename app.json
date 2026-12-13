@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "CamHub",
+    "slug": "camhub-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo.webp",
+    "scheme": "camhub",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080707",
+    "ios": {
+      "icon": "./assets/expo.icon"
+    },
+    "android": {
+      "package": "com.camhub.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#080707",
+        "foregroundImage": "./assets/images/logo.webp",
+        "backgroundImage": "./assets/images/logo.webp",
+        "monochromeImage": "./assets/images/logo.webp"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/images/logo.webp"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#080707",
+          "image": "./assets/images/logo.webp",
+          "imageWidth": 96
+        }
+      ],
+      "expo-dev-client",
+      "expo-video",
+      "expo-image-picker",
+      "@react-native-google-signin/google-signin",
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
