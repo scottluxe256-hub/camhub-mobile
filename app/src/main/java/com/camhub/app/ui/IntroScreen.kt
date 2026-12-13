@@ -3,6 +3,7 @@ package com.camhub.app.ui.intro
 import android.graphics.Matrix
 import android.net.Uri
 import android.view.TextureView
+import androidx.annotation.OptIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +14,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.annotation.OptIn
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -27,6 +27,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.camhub.app.R
 import com.camhub.app.ui.theme.CamHubBlack
 
+@OptIn(UnstableApi::class)
 @Composable
 fun IntroScreen(
     onIntroFinished: () -> Unit
@@ -37,8 +38,6 @@ fun IntroScreen(
     var videoWidth by remember { mutableIntStateOf(720) }
     var videoHeight by remember { mutableIntStateOf(1600) }
 
-    val exoPlayer = remember {
-    @OptIn(UnstableApi::class)
     val exoPlayer = remember {
         val renderersFactory = DefaultRenderersFactory(context)
             .setEnableDecoderFallback(true)
@@ -68,7 +67,6 @@ fun IntroScreen(
             }
 
             override fun onPlayerError(error: PlaybackException) {
-                // Jika decoder gagal di perangkat tertentu, langsung lanjut tanpa stuck
                 currentOnFinished()
             }
         }
