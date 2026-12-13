@@ -22,14 +22,20 @@ android {
 
     defaultConfig {
         applicationId = "com.camhub.app"
-        minSdk = 26
+        minSdk = 29
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
 
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
+
         buildConfigField("String", "SUPABASE_URL", "\"${getConfigValue("SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${getConfigValue("SUPABASE_ANON_KEY")}\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${getConfigValue("GOOGLE_WEB_CLIENT_ID")}\"")
+        buildConfigField("String", "CLOUDINARY_CLOUD_NAME", "\"${getConfigValue("CLOUDINARY_CLOUD_NAME")}\"")
+        buildConfigField("String", "CLOUDINARY_UPLOAD_PRESET", "\"${getConfigValue("CLOUDINARY_UPLOAD_PRESET")}\"")
     }
 
     signingConfigs {
