@@ -6,6 +6,7 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.camhub.app.BuildConfig
@@ -13,7 +14,7 @@ import com.camhub.app.data.model.CheckAuthProviderParams
 import com.camhub.app.data.model.ProfileItem
 import com.camhub.app.data.remote.CloudinaryUploader
 import com.camhub.app.data.remote.SupabaseProvider
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.OtpType
@@ -283,14 +284,12 @@ class AuthViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(isGoogleLoading = true, errorMsg = "") }
             try {
-                val googleIdOption = GetGoogleIdOption.Builder()
-                    .setFilterByAuthorizedAccounts(false)
-                    .setServerClientId(webClientId)
-                    .setAutoSelectEnabled(false)
-                    .build()
+                val signInWithGoogleOption = GetSignInWithGoogleOption.Builder(
+                    serverClientId = webClientId
+                ).build()
 
                 val request = GetCredentialRequest.Builder()
-                    .addCredentialOption(googleIdOption)
+                    .addCredentialOption(signInWithGoogleOption)
                     .build()
 
                 val credentialManager = CredentialManager.create(context)
@@ -356,6 +355,13 @@ class AuthViewModel : ViewModel() {
                 }
             } catch (_: GetCredentialCancellationException) {
                 _uiState.update { it.copy(isGoogleLoading = false) }
+            } catch (_: NoCredentialException) {
+                _uiState.update {
+                    it.copy(
+                        isGoogleLoading = false,
+                        errorMsg = "Akun Google tidak tersedia atau belum terdaftar di konfigurasi OAuth aplikasi."
+                    )
+                }
             } catch (err: Throwable) {
                 _uiState.update {
                     it.copy(

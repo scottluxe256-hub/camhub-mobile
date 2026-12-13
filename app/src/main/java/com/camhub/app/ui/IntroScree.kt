@@ -13,6 +13,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.annotation.OptIn
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -20,6 +21,8 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import com.camhub.app.R
 import com.camhub.app.ui.theme.CamHubBlack
@@ -35,7 +38,12 @@ fun IntroScreen(
     var videoHeight by remember { mutableIntStateOf(1600) }
 
     val exoPlayer = remember {
-        ExoPlayer.Builder(context).build().apply {
+    @OptIn(UnstableApi::class)
+    val exoPlayer = remember {
+        val renderersFactory = DefaultRenderersFactory(context)
+            .setEnableDecoderFallback(true)
+
+        ExoPlayer.Builder(context, renderersFactory).build().apply {
             val videoUri = Uri.parse("android.resource://${context.packageName}/${R.raw.intro_camhub}")
             setMediaItem(MediaItem.fromUri(videoUri))
             repeatMode = Player.REPEAT_MODE_OFF
