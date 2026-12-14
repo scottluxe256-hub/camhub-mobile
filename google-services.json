@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "777301082052",
+    "project_id": "camhub-7db52",
+    "storage_bucket": "camhub-7db52.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:777301082052:android:2d8680c57424a6298dee91",
+        "android_client_info": {
+          "package_name": "com.camhub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3GmHvd3OfrYACxETR1u4XQiGXiRMPWL4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

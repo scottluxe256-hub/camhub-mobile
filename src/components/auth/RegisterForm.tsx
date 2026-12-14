@@ -12,6 +12,7 @@ import { Eye, EyeOff, Lock, Mail } from 'lucide-react-native';
 import type { AuthView } from '../../logics/auth/auth.config';
 import { useRegisterForm } from '../../logics/auth/useRegisterForm';
 import { useGoogleIdAuth } from '../../logics/auth/useGoogleIdAuth';
+import { useTheme } from '../../context/ThemeContext';
 import GoogleColorIcon from './GoogleColorIcon';
 
 const logoWebp = require('../../../assets/images/logo.webp');
@@ -21,6 +22,7 @@ interface RegisterFormProps {
 }
 
 export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
+  const { isDark } = useTheme();
   const {
     email,
     password,
@@ -42,12 +44,37 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.logoBox}>
-        <Image source={logoWebp} style={styles.logoImg} contentFit="contain" />
+      <View
+        style={[
+          styles.logoBox,
+          isDark ? styles.logoBoxDark : styles.logoBoxLight,
+        ]}
+      >
+        <Image
+          source={logoWebp}
+          style={styles.logoImg}
+          contentFit="contain"
+          cachePolicy="memory-disk"
+          transition={0}
+        />
       </View>
 
-      <Text style={styles.title}>Pendaftaran</Text>
-      <Text style={styles.subtitle}>Gunakan email untuk membuat akun baru.</Text>
+      <Text
+        style={[
+          styles.title,
+          { color: isDark ? '#F5F5F4' : '#1C1917' },
+        ]}
+      >
+        Pendaftaran
+      </Text>
+      <Text
+        style={[
+          styles.subtitle,
+          { color: isDark ? '#A8A29E' : '#78716C' },
+        ]}
+      >
+        Gunakan email untuk membuat akun baru.
+      </Text>
 
       {errorMsg ? (
         <View style={styles.errorBanner}>
@@ -57,8 +84,20 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
 
       {/* INPUT EMAIL */}
       <View style={styles.fieldGroup}>
-        <Text style={styles.label}>EMAIL</Text>
-        <View style={styles.inputWrapper}>
+        <Text
+          style={[
+            styles.label,
+            { color: isDark ? '#A8A29E' : '#78716C' },
+          ]}
+        >
+          EMAIL
+        </Text>
+        <View
+          style={[
+            styles.inputWrapper,
+            isDark ? styles.inputWrapperDark : styles.inputWrapperLight,
+          ]}
+        >
           <Mail size={16} color="#A8A29E" style={styles.leftIcon} />
           <TextInput
             value={email}
@@ -68,16 +107,31 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
             autoCapitalize="none"
             autoCorrect={false}
             placeholder="nama@gmail.com"
-            placeholderTextColor="#78716C"
-            style={styles.input}
+            placeholderTextColor={isDark ? '#78716C' : '#A8A29E'}
+            style={[
+              styles.input,
+              { color: isDark ? '#F5F5F4' : '#1C1917' },
+            ]}
           />
         </View>
       </View>
 
       {/* INPUT KATA SANDI */}
       <View style={styles.fieldGroup}>
-        <Text style={styles.label}>BUAT KATA SANDI</Text>
-        <View style={styles.inputWrapper}>
+        <Text
+          style={[
+            styles.label,
+            { color: isDark ? '#A8A29E' : '#78716C' },
+          ]}
+        >
+          BUAT KATA SANDI
+        </Text>
+        <View
+          style={[
+            styles.inputWrapper,
+            isDark ? styles.inputWrapperDark : styles.inputWrapperLight,
+          ]}
+        >
           <Lock size={16} color="#A8A29E" style={styles.leftIcon} />
           <TextInput
             value={password}
@@ -86,8 +140,11 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
             secureTextEntry={!showPassword}
             autoCapitalize="none"
             placeholder="Minimal 6 karakter"
-            placeholderTextColor="#78716C"
-            style={[styles.input, { paddingRight: 42 }]}
+            placeholderTextColor={isDark ? '#78716C' : '#A8A29E'}
+            style={[
+              styles.input,
+              { paddingRight: 42, color: isDark ? '#F5F5F4' : '#1C1917' },
+            ]}
           />
           <Pressable
             onPress={() => setShowPassword(!showPassword)}
@@ -109,6 +166,7 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
         disabled={isBusy}
         style={({ pressed }) => [
           styles.primaryBtn,
+          { backgroundColor: isDark ? '#F26500' : '#EA580C' },
           isBusy && styles.disabledBtn,
           pressed && !isBusy && styles.btnPressed,
         ]}
@@ -122,9 +180,34 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
 
       {/* PEMISAH ATAU */}
       <View style={styles.dividerRow}>
-        <View style={styles.dividerLine} />
-        <Text style={styles.dividerLabel}>ATAU</Text>
-        <View style={styles.dividerLine} />
+        <View
+          style={[
+            styles.dividerLine,
+            {
+              backgroundColor: isDark
+                ? 'rgba(255, 255, 255, 0.12)'
+                : '#E7E5E4',
+            },
+          ]}
+        />
+        <Text
+          style={[
+            styles.dividerLabel,
+            { color: isDark ? '#78716C' : '#A8A29E' },
+          ]}
+        >
+          ATAU
+        </Text>
+        <View
+          style={[
+            styles.dividerLine,
+            {
+              backgroundColor: isDark
+                ? 'rgba(255, 255, 255, 0.12)'
+                : '#E7E5E4',
+            },
+          ]}
+        />
       </View>
 
       {/* TOMBOL DAFTAR GOOGLE */}
@@ -133,6 +216,7 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
         disabled={isBusy}
         style={({ pressed }) => [
           styles.googleBtn,
+          isDark ? styles.googleBtnDark : styles.googleBtnLight,
           isBusy && styles.disabledBtn,
           pressed && !isBusy && styles.btnPressed,
         ]}
@@ -142,14 +226,26 @@ export default function RegisterForm({ onSwitchView }: RegisterFormProps) {
         ) : (
           <GoogleColorIcon size={17} />
         )}
-        <Text style={styles.googleBtnText}>
+        <Text
+          style={[
+            styles.googleBtnText,
+            { color: isDark ? '#E7E5E4' : '#292524' },
+          ]}
+        >
           {googleLoading ? 'Menghubungkan Google...' : 'Daftar dengan Google'}
         </Text>
       </Pressable>
 
       {/* FOOTER SWITCH KE LOGIN */}
       <View style={styles.footerRow}>
-        <Text style={styles.footerText}>Sudah punya akun? </Text>
+        <Text
+          style={[
+            styles.footerText,
+            { color: isDark ? '#A8A29E' : '#78716C' },
+          ]}
+        >
+          Sudah punya akun?{' '}
+        </Text>
         <Pressable onPress={() => onSwitchView('login')} disabled={isBusy} hitSlop={8}>
           <Text style={styles.footerLink}>Masuk di sini</Text>
         </Pressable>
@@ -167,26 +263,30 @@ const styles = StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: 16,
-    backgroundColor: 'rgba(242, 101, 0, 0.12)',
     borderWidth: 1,
-    borderColor: 'rgba(242, 101, 0, 0.30)',
     padding: 10,
     alignSelf: 'center',
     marginBottom: 14,
+  },
+  logoBoxDark: {
+    backgroundColor: 'rgba(242, 101, 0, 0.12)',
+    borderColor: 'rgba(242, 101, 0, 0.30)',
+  },
+  logoBoxLight: {
+    backgroundColor: 'rgba(234, 88, 12, 0.10)',
+    borderColor: 'rgba(234, 88, 12, 0.22)',
   },
   logoImg: {
     width: '100%',
     height: '100%',
   },
   title: {
-    color: '#F5F5F4',
     fontSize: 25,
     fontWeight: '900',
     textAlign: 'center',
     letterSpacing: -0.3,
   },
   subtitle: {
-    color: '#A8A29E',
     fontSize: 12,
     fontWeight: '500',
     textAlign: 'center',
@@ -203,7 +303,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   errorBannerText: {
-    color: '#FCA5A5',
+    color: '#EF4444',
     fontSize: 12,
     fontWeight: '600',
     textAlign: 'center',
@@ -212,7 +312,6 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   label: {
-    color: '#A8A29E',
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.8,
@@ -221,19 +320,24 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#141110',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
     borderRadius: 16,
     height: 48,
     paddingHorizontal: 14,
+  },
+  inputWrapperDark: {
+    backgroundColor: '#141110',
+    borderColor: 'rgba(255, 255, 255, 0.15)',
+  },
+  inputWrapperLight: {
+    backgroundColor: '#FAFAF9',
+    borderColor: '#E7E5E4',
   },
   leftIcon: {
     marginRight: 10,
   },
   input: {
     flex: 1,
-    color: '#F5F5F4',
     fontSize: 13,
     fontWeight: '500',
     height: '100%',
@@ -245,16 +349,10 @@ const styles = StyleSheet.create({
   },
   primaryBtn: {
     marginTop: 8,
-    backgroundColor: '#F26500',
     borderRadius: 999,
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#F26500',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.28,
-    shadowRadius: 12,
-    elevation: 6,
   },
   primaryBtnText: {
     color: '#FFFFFF',
@@ -270,10 +368,8 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
   },
   dividerLabel: {
-    color: '#78716C',
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1,
@@ -283,14 +379,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    backgroundColor: '#141110',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
     borderRadius: 999,
     height: 46,
   },
+  googleBtnDark: {
+    backgroundColor: '#141110',
+    borderColor: 'rgba(255, 255, 255, 0.15)',
+  },
+  googleBtnLight: {
+    backgroundColor: '#FAFAF9',
+    borderColor: '#E7E5E4',
+  },
   googleBtnText: {
-    color: '#E7E5E4',
     fontSize: 13,
     fontWeight: '800',
   },
@@ -302,12 +403,11 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   footerText: {
-    color: '#A8A29E',
     fontSize: 12,
     fontWeight: '500',
   },
   footerLink: {
-    color: '#FB923C',
+    color: '#F26500',
     fontSize: 12,
     fontWeight: '800',
   },

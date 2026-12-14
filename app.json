@@ -13,10 +13,10 @@
     },
     "android": {
       "package": "com.camhub.app",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#080707",
         "foregroundImage": "./assets/images/logo.png",
-        "backgroundImage": "./assets/images/logo.png",
         "monochromeImage": "./assets/images/logo.png"
       },
       "predictiveBackGestureEnabled": false

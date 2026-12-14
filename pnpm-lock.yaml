@@ -53,6 +53,9 @@ importers:
       expo-linking:
         specifier: ~59.0.0
         version: 59.0.0(expo@59.0.0)(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(typescript@6.0.3)
+      expo-media-library:
+        specifier: ~59.0.1
+        version: 59.0.1(expo@59.0.0)(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))
       expo-print:
         specifier: ~59.0.0
         version: 59.0.0(expo@59.0.0)(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))
@@ -116,6 +119,9 @@ importers:
       react-native-url-polyfill:
         specifier: ^4.0.0
         version: 4.0.0(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))
+      react-native-view-shot:
+        specifier: 6.1.1
+        version: 6.1.1(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
       react-native-web:
         specifier: 0.22.0-rc.0
         version: 0.22.0-rc.0(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -1696,6 +1702,12 @@ packages:
     peerDependencies:
       expo: '*'
 
+  expo-media-library@59.0.1:
+    resolution: {integrity: sha512-zhsISr/ELRN/ysYn7diPOWEUXDeCMy9AFRBLB4/hRrUcBP91yYXPLHO+IDzkV9m9/3ola+LsN0WGvBU5RPop9A==}
+    peerDependencies:
+      expo: '*'
+      react-native: '*'
+
   expo-modules-autolinking@59.0.0:
     resolution: {integrity: sha512-0aJcWEXs4TdUE6rshkQdPYitFzUDsCK8usf+nYV+zkaFpiHSaMK8QtRZCMrVtpsLB5Irp5j46VWgnZ0HgLARbQ==}
     hasBin: true
@@ -2529,6 +2541,19 @@ packages:
     resolution: {integrity: sha512-eqYM3wBAA0eL1sPYbBAoNfbES3+NkgcxUdelQ7QzmoVtqKB5qGG0U13MPTRUroAWK+y2EoJFS3MZUK0fwTf0pA==}
     peerDependencies:
       react-native: '*'
+
+  react-native-view-shot@6.1.1:
+    resolution: {integrity: sha512-eMoNXNgADlcMT5mbquHqueE55bUuJA6vpUj650ZiresuorgdRrhDCfaxI2QGL6TN1UT+76EgQMjDO6Vx/H0ZLA==}
+    engines: {node: '>=20.19.4', npm: '>=10'}
+    peerDependencies:
+      html2canvas-pro: ^2.0.0
+      react: '>=18.0.0'
+      react-native: '>=0.80.0'
+    peerDependenciesMeta:
+      html2canvas-pro:
+        optional: true
+      react-native:
+        optional: true
 
   react-native-web@0.22.0-rc.0:
     resolution: {integrity: sha512-PNLfGz+adb4cwMVL2goleLv6w50U6jdd9t3cX+QzexLNwWpFz9fhsALkAGgTM+KvbtUCkNG6OMlb0LVYvMB5VQ==}
@@ -4808,6 +4833,11 @@ snapshots:
       expo: 59.0.0(19638f53830141d7ae6001356d8df402)
       expo-json-utils: 59.0.0
 
+  expo-media-library@59.0.1(expo@59.0.0)(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1)):
+    dependencies:
+      expo: 59.0.0(19638f53830141d7ae6001356d8df402)
+      react-native: 0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1)
+
   expo-modules-autolinking@59.0.0(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:
       '@expo/platforms': 59.0.0
@@ -5831,6 +5861,12 @@ snapshots:
 
   react-native-url-polyfill@4.0.0(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1)):
     dependencies:
+      react-native: 0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1)
+
+  react-native-view-shot@6.1.1(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0):
+    dependencies:
+      react: 19.3.0
+    optionalDependencies:
       react-native: 0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1)
 
   react-native-web@0.22.0-rc.0(@types/react@19.3.3)(react-dom@19.3.0(react@19.3.0))(react-native@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(@react-native/metro-config@0.89.0(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0):

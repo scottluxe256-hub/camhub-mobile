@@ -30,6 +30,7 @@ export function initOneSignal() {
 
   OneSignal.initialize(oneSignalAppId);
   OneSignal.Notifications.requestPermission(true);
+  OneSignal.User.pushSubscription.optIn();
   isInitialized = true;
 }
 
