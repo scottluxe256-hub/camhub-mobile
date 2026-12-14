@@ -12,7 +12,20 @@
           "package_name": "com.camhub.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "777301082052-g3ca49truir5pqg4bm5jakvo3kv83k4i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.camhub.app",
+            "certificate_hash": "0e79fa851f95385ae36dc081e649f3d3bb4ac12d"
+          }
+        },
+        {
+          "client_id": "777301082052-mrf66ca10jihgs1ni1d3iejekbbg1qrk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyD3GmHvd3OfrYACxETR1u4XQiGXiRMPWL4"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "777301082052-mrf66ca10jihgs1ni1d3iejekbbg1qrk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
