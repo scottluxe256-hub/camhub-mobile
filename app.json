@@ -16,8 +16,7 @@
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#080707",
-        "foregroundImage": "./assets/images/logo.png",
-        "monochromeImage": "./assets/images/logo.png"
+        "foregroundImage": "./assets/images/adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -42,7 +41,10 @@
       [
         "onesignal-expo-plugin",
         {
-          "mode": "production"
+          "mode": "production",
+          "smallIcons": ["./assets/images/ic_stat_onesignal_default.png"],
+          "largeIcons": ["./assets/images/ic_onesignal_large_icon_default.png"],
+          "smallIconAccentColor": "#f26500"
         }
       ],
       "expo-font",
